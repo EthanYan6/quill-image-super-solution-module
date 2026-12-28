@@ -120,6 +120,11 @@ export class ImageExtend {
      * @param e
      */
     dropHandle(e) {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (!files || !files.length) {
+            return;
+        }
+        this.file = files[0];
         QuillWatch.emit(this.quill.id, 0);
         const self = this;
         e.preventDefault();
@@ -127,7 +132,6 @@ export class ImageExtend {
         if (!self.checkPicSize()) {
             return;
         }
-        self.file = e.dataTransfer.files[0]; // 获取到第一个上传的文件对象
         if (this.config.action) {
             self.uploadImg();
         } else {
